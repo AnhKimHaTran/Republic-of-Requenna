@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Republic of Requenna</title>
+<meta name="claude:search" content="A full-page black-and-white atlas of an invented lagoon republic, styled like a 19th-century newspaper map with engraved water and dithered land. Visitors press Start, hover districts and public works, zoom from the city to the lagoon to the whole Republic, and step through a timeline of years to watch the map change.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="pre">
+
+<header class="mast">
+  <div class="row">
+    <small>Vol. XCVII · Atlas edition<br>Published at the Palace of the Rota</small>
+    <h1>The Republic of Requenna</h1>
+    <small>The city, the lagoon, the mainland<br>and the colony of Calisty</small>
+  </div>
+  <div class="dbl"></div>
+  <div class="strip"><span id="stripL">Requenna, 1897</span><span>Hover or tap anything on the map</span><span>Drag to move · scroll to zoom</span></div>
+</header>
+
+<div class="stage">
+<div class="mapbox" id="stage">
+  <svg class="map" id="city" data-vb="40 -26 540 360" data-bd="-60 -110 700 520" viewBox="40 -26 540 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the city of Requenna"></svg>
+  <svg class="map off out" id="lagoon" data-vb="0 0 900 800" data-bd="-150 -80 1200 960" viewBox="0 0 900 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the lagoon"></svg>
+  <svg class="map off out" id="region" data-vb="-440 0 1440 700" data-bd="-480 -90 1540 960" viewBox="-440 0 1440 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the Republic, the mainland and Calisty"></svg>
+
+  <div class="ctl zoom" role="group" aria-label="Map scale">
+    <button data-v="city" aria-pressed="true">City</button>
+    <button data-v="lagoon" aria-pressed="false">Lagoon</button>
+    <button data-v="region" aria-pressed="false">Republic</button>
+  </div>
+  <div class="ctl pz" role="group" aria-label="Zoom">
+    <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zre" aria-label="Reset view">↺</button>
+  </div>
+  <svg class="ctl compass" viewBox="-50 -50 100 100" aria-hidden="true">
+    <circle r="31" fill="#fff" stroke="#000"/><circle r="27" fill="none" stroke="#000" stroke-width=".6"/>
+    <g stroke="#000" stroke-width=".8">
+      <path d="M0-42 6-6 0 0Z" fill="#000"/><path d="M0-42-6-6 0 0Z" fill="#fff"/>
+      <path d="M0 42-6 6 0 0Z" fill="#000"/><path d="M0 42 6 6 0 0Z" fill="#fff"/>
+      <path d="M42 0 6 6 0 0Z" fill="#000"/><path d="M42 0 6-6 0 0Z" fill="#fff"/>
+      <path d="M-42 0-6-6 0 0Z" fill="#000"/><path d="M-42 0-6 6 0 0Z" fill="#fff"/>
+    </g>
+    <text y="-43" text-anchor="middle" font-size="11" font-family="Old Standard TT,Georgia,serif" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="3">N</text>
+  </svg>
+
+  <div class="tip" id="tip" role="status"></div>
+
+  <div class="intro" id="intro">
+    <h2>Republic of Requenna</h2>
+    <div class="rule"></div>
+    <p>An atlas of the lagoon city and its lands, 1800 to 1897</p>
+    <button id="start">Start</button>
+  </div>
+</div>
+<aside class="side">
+  <section class="dispatch" id="dispatch" aria-live="polite"></section>
+  <details class="legend" id="legend" open>
+    <summary>Legend</summary>
+    <div id="legendBody"></div>
+  </details>
+  <div class="scalebar" id="scale"></div>
+</aside>
+</div>
+
+<footer class="tl" aria-label="Timeline">
+  <button class="tla" id="tprev" aria-label="Earlier year"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M9 2 L4 7 L9 12" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="track"><div class="years" id="years"></div></div><button class="tla" id="tnext" aria-label="Later year"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M5 2 L10 7 L5 12" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
